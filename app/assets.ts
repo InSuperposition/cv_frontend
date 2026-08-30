@@ -6,6 +6,12 @@ const nodeEnv = process.env.NODE_ENV ?? 'development'
 const isDevelopment = nodeEnv === 'development'
 const isHmr = Boolean(isDevelopment && process.env.REMIX_NODE_HMR)
 
+// Production (Option A, cv_oci pipeline): the asset server runs inside the
+// runtime image. Files on disk are immutable, so fingerprint assets by the
+// pinned build id (the pipeline sets APP_SHA) for long-lived browser caching.
+// Requires watch: false — already the case outside development.
+const fingerprint = isDevelopment ? undefined : { buildId: process.env.APP_SHA ?? 'local' }
+
 export const assetServer = createAssetServer({
   basePath: '/assets',
   rootDir,
@@ -19,6 +25,7 @@ export const assetServer = createAssetServer({
   sourceMaps: isDevelopment ? 'external' : undefined,
   minify: !isDevelopment,
   watch: isDevelopment,
+  fingerprint,
   hmr: isHmr
     ? async () => (await import('remix/node-hmr/runtime')).createBrowserHmrChannel()
     : undefined,
