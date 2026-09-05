@@ -13,10 +13,10 @@
     "node": ">=24.3.0 <25"
   },
   "dependencies": {
-    "remix": "^3.0.0-beta.10"
+    "remix": "^3.0.0-rc.1"
   },
   "devDependencies": {
-    "@types/node": "latest",
+    "@types/node": "^26.4.1",
     "typescript": "latest"
   },
   "allowScripts": {
